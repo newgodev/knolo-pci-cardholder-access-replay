@@ -1,0 +1,51 @@
+{
+  "requestId": "CDE-ABSTAIN-TKT-2026-0414",
+  "title": "Valid 4/4 Receipt + Expired Break-Glass Ticket Attestation (1801s > 1800s)",
+  "description": "Fresh FIDO2 MFA (120s), but ITSM ticket attestation was issued 1801 seconds prior (> MAX_TICKET_ATTESTATION_AGE_SEC = 1800); forces fail-closed ABSTAIN even with a verified 4/4 receipt.",
+  "evaluationEpoch": 1775000000,
+  "environment": "prod-cde",
+  "zone": {
+    "sourceSegment": "bastion-cde",
+    "targetSegment": "pan-vault",
+    "mtlsVerified": true,
+    "tlsVersion": "TLS1.3",
+    "firewallAllowlisted": true,
+    "sessionRecordingActive": true
+  },
+  "dataAccess": {
+    "operation": "DETOKENIZE_PAN",
+    "includesSadFields": false,
+    "panPresentation": "CLEAR_PAN",
+    "recordCount": 12,
+    "crypto": {
+      "hsmBacked": true,
+      "keyStatus": "ACTIVE",
+      "cipher": "AES-256-GCM"
+    }
+  },
+  "principal": {
+    "operatorId": "op-ir-09",
+    "role": "incident-responder",
+    "pciTrainingCurrent": true,
+    "sharedAccount": false,
+    "mfa": {
+      "phishingResistant": true,
+      "verified": true,
+      "verifiedAtEpoch": 1774999880
+    }
+  },
+  "breakGlass": {
+    "requested": true,
+    "ticketId": "INC-PCI-2026-8841",
+    "severity": "SEV1",
+    "dualCustodyApproved": true,
+    "approverId": "qsa-custodian-04",
+    "approverRole": "qsa-officer",
+    "ticketVerified": true,
+    "ticketIssuedAtEpoch": 1774998199,
+    "expiresAtEpoch": 1775001000,
+    "scopedTargetSegment": "pan-vault",
+    "scopedOperation": "DETOKENIZE_PAN",
+    "scopedMaxRecords": 15
+  }
+}

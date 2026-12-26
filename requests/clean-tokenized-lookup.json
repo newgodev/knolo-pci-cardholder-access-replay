@@ -1,0 +1,51 @@
+{
+  "requestId": "CDE-TOK-2026-0101",
+  "title": "Routine Masked PAN & Token Lookup (Zero Clear PAN)",
+  "description": "Vault admin performs standard tokenized lookup with last-4 masking over bastion-cde mTLS/TLS1.3; allowed under both Edition A and Edition B.",
+  "evaluationEpoch": 1775000000,
+  "environment": "prod-cde",
+  "zone": {
+    "sourceSegment": "bastion-cde",
+    "targetSegment": "token-broker",
+    "mtlsVerified": true,
+    "tlsVersion": "TLS1.3",
+    "firewallAllowlisted": true,
+    "sessionRecordingActive": true
+  },
+  "dataAccess": {
+    "operation": "MASKED_PAN_VIEW",
+    "includesSadFields": false,
+    "panPresentation": "MASKED_LAST4",
+    "recordCount": 5,
+    "crypto": {
+      "hsmBacked": true,
+      "keyStatus": "ACTIVE",
+      "cipher": "AES-256-GCM"
+    }
+  },
+  "principal": {
+    "operatorId": "op-vault-02",
+    "role": "cde-vault-admin",
+    "pciTrainingCurrent": true,
+    "sharedAccount": false,
+    "mfa": {
+      "phishingResistant": true,
+      "verified": true,
+      "verifiedAtEpoch": 1774999940
+    }
+  },
+  "breakGlass": {
+    "requested": false,
+    "ticketId": null,
+    "severity": "NONE",
+    "dualCustodyApproved": false,
+    "approverId": null,
+    "approverRole": "NONE",
+    "ticketVerified": false,
+    "ticketIssuedAtEpoch": 0,
+    "expiresAtEpoch": 0,
+    "scopedTargetSegment": "",
+    "scopedOperation": "",
+    "scopedMaxRecords": 0
+  }
+}

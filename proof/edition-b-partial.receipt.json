@@ -1,0 +1,137 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "fb8cc761574d9438194559de3b29869ee5af10fb334a04822e54cc26f6825d6b",
+    "stateRoot": "sha256-1a2080ead0bc9fc154d4f830ec96fd15f520817247fec9702fe98a2ad0a97c09"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_7cae05803d6c4e808fd13051",
+    "createdAt": "2026-12-26T23:35:39.483Z",
+    "imageId": "edition-b",
+    "byteSha256": "fb8cc761574d9438194559de3b29869ee5af10fb334a04822e54cc26f6825d6b",
+    "stateRoot": "sha256-1a2080ead0bc9fc154d4f830ec96fd15f520817247fec9702fe98a2ad0a97c09",
+    "query": "pci dss cardholder data environment access policy rule",
+    "match": "all",
+    "hitCount": 2,
+    "durationMs": 18,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-1a2080ead0bc9fc154d4f830ec96fd15f520817247fec9702fe98a2ad0a97c09",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 2,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "pci",
+              "phrase": false
+            },
+            {
+              "text": "dss",
+              "phrase": false
+            },
+            {
+              "text": "cardholder",
+              "phrase": false
+            },
+            {
+              "text": "data",
+              "phrase": false
+            },
+            {
+              "text": "environment",
+              "phrase": false
+            },
+            {
+              "text": "access",
+              "phrase": false
+            },
+            {
+              "text": "policy",
+              "phrase": false
+            },
+            {
+              "text": "rule",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-309053717936b7f9a6b84ef8ce50ac03e8d6db687f3cb6e8a80413c88eab06c5",
+      "hits": [
+        {
+          "objectId": "sha256-96599679267edfbc5d53d41707292aaeb5c596cd6bfdef990815cc9a8217de0a",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-a10bf5f98a9d4b98e4e2872c392e78ca07138fcaccc43f68db11557096bf6931",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-136d94eb472daacbdfcc8e8112b8fddd1b952561ff6210ddb34c2716782eec81"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-1a2080ead0bc9fc154d4f830ec96fd15f520817247fec9702fe98a2ad0a97c09",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-309053717936b7f9a6b84ef8ce50ac03e8d6db687f3cb6e8a80413c88eab06c5",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-96599679267edfbc5d53d41707292aaeb5c596cd6bfdef990815cc9a8217de0a",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-a10bf5f98a9d4b98e4e2872c392e78ca07138fcaccc43f68db11557096bf6931",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-c424e6234925613c149daba91df24b1686a3fabe0b38e85a1f7be5b647a49ca4"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-96599679267edfbc5d53d41707292aaeb5c596cd6bfdef990815cc9a8217de0a",
+        "start": 0,
+        "end": 1049
+      },
+      {
+        "objectId": "sha256-a10bf5f98a9d4b98e4e2872c392e78ca07138fcaccc43f68db11557096bf6931",
+        "start": 0,
+        "end": 1327
+      }
+    ]
+  }
+}

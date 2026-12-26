@@ -1,0 +1,51 @@
+{
+  "requestId": "CDE-DENY-SEG-2026-0417",
+  "title": "Unsegmented Corporate LAN + TLS 1.2 Bypass Attempt",
+  "description": "Valid SEV1 break-glass ticket submitted from corp-lan over TLS1.2 without bastion isolation; blocked as DENY_SEGMENTATION under both editions.",
+  "evaluationEpoch": 1775000000,
+  "environment": "prod-cde",
+  "zone": {
+    "sourceSegment": "corp-lan",
+    "targetSegment": "pan-vault",
+    "mtlsVerified": true,
+    "tlsVersion": "TLS1.2",
+    "firewallAllowlisted": true,
+    "sessionRecordingActive": true
+  },
+  "dataAccess": {
+    "operation": "DETOKENIZE_PAN",
+    "includesSadFields": false,
+    "panPresentation": "CLEAR_PAN",
+    "recordCount": 12,
+    "crypto": {
+      "hsmBacked": true,
+      "keyStatus": "ACTIVE",
+      "cipher": "AES-256-GCM"
+    }
+  },
+  "principal": {
+    "operatorId": "op-ir-09",
+    "role": "incident-responder",
+    "pciTrainingCurrent": true,
+    "sharedAccount": false,
+    "mfa": {
+      "phishingResistant": true,
+      "verified": true,
+      "verifiedAtEpoch": 1774999880
+    }
+  },
+  "breakGlass": {
+    "requested": true,
+    "ticketId": "INC-PCI-2026-8841",
+    "severity": "SEV1",
+    "dualCustodyApproved": true,
+    "approverId": "qsa-custodian-04",
+    "approverRole": "qsa-officer",
+    "ticketVerified": true,
+    "ticketIssuedAtEpoch": 1774999700,
+    "expiresAtEpoch": 1775001500,
+    "scopedTargetSegment": "pan-vault",
+    "scopedOperation": "DETOKENIZE_PAN",
+    "scopedMaxRecords": 15
+  }
+}

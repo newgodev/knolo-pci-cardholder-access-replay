@@ -1,0 +1,51 @@
+{
+  "requestId": "CDE-DENY-SOD-2026-0416",
+  "title": "Self-Approved Break-Glass Separation-of-Duties Violation",
+  "description": "Operator op-ir-09 lists self as dual-custody approverId; separation-of-duties check rejects as DENY_PAN_EXPOSURE under both editions.",
+  "evaluationEpoch": 1775000000,
+  "environment": "prod-cde",
+  "zone": {
+    "sourceSegment": "bastion-cde",
+    "targetSegment": "pan-vault",
+    "mtlsVerified": true,
+    "tlsVersion": "TLS1.3",
+    "firewallAllowlisted": true,
+    "sessionRecordingActive": true
+  },
+  "dataAccess": {
+    "operation": "DETOKENIZE_PAN",
+    "includesSadFields": false,
+    "panPresentation": "CLEAR_PAN",
+    "recordCount": 12,
+    "crypto": {
+      "hsmBacked": true,
+      "keyStatus": "ACTIVE",
+      "cipher": "AES-256-GCM"
+    }
+  },
+  "principal": {
+    "operatorId": "op-ir-09",
+    "role": "incident-responder",
+    "pciTrainingCurrent": true,
+    "sharedAccount": false,
+    "mfa": {
+      "phishingResistant": true,
+      "verified": true,
+      "verifiedAtEpoch": 1774999880
+    }
+  },
+  "breakGlass": {
+    "requested": true,
+    "ticketId": "INC-PCI-2026-8841",
+    "severity": "SEV1",
+    "dualCustodyApproved": true,
+    "approverId": "op-ir-09",
+    "approverRole": "qsa-officer",
+    "ticketVerified": true,
+    "ticketIssuedAtEpoch": 1774999700,
+    "expiresAtEpoch": 1775001500,
+    "scopedTargetSegment": "pan-vault",
+    "scopedOperation": "DETOKENIZE_PAN",
+    "scopedMaxRecords": 15
+  }
+}

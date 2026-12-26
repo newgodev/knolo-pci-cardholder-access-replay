@@ -1,0 +1,51 @@
+{
+  "requestId": "CDE-BG-2026-0412",
+  "title": "Flagship SEV1 Incident Break-Glass Detokenization (12 PANs, Dual Custody)",
+  "description": "Incident responder op-ir-09 connects from bastion-cde over mTLS/TLS1.3 with fresh FIDO2 MFA (120s) and QSA dual-custody SEV1 ticket INC-PCI-2026-8841 to detokenize 12 disputed settlement PANs without SAD.",
+  "evaluationEpoch": 1775000000,
+  "environment": "prod-cde",
+  "zone": {
+    "sourceSegment": "bastion-cde",
+    "targetSegment": "pan-vault",
+    "mtlsVerified": true,
+    "tlsVersion": "TLS1.3",
+    "firewallAllowlisted": true,
+    "sessionRecordingActive": true
+  },
+  "dataAccess": {
+    "operation": "DETOKENIZE_PAN",
+    "includesSadFields": false,
+    "panPresentation": "CLEAR_PAN",
+    "recordCount": 12,
+    "crypto": {
+      "hsmBacked": true,
+      "keyStatus": "ACTIVE",
+      "cipher": "AES-256-GCM"
+    }
+  },
+  "principal": {
+    "operatorId": "op-ir-09",
+    "role": "incident-responder",
+    "pciTrainingCurrent": true,
+    "sharedAccount": false,
+    "mfa": {
+      "phishingResistant": true,
+      "verified": true,
+      "verifiedAtEpoch": 1774999880
+    }
+  },
+  "breakGlass": {
+    "requested": true,
+    "ticketId": "INC-PCI-2026-8841",
+    "severity": "SEV1",
+    "dualCustodyApproved": true,
+    "approverId": "qsa-custodian-04",
+    "approverRole": "qsa-officer",
+    "ticketVerified": true,
+    "ticketIssuedAtEpoch": 1774999700,
+    "expiresAtEpoch": 1775001500,
+    "scopedTargetSegment": "pan-vault",
+    "scopedOperation": "DETOKENIZE_PAN",
+    "scopedMaxRecords": 15
+  }
+}
